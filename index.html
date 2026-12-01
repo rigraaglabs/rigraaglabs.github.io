@@ -330,41 +330,21 @@
       width: 100%;
       height: 220px;
       background: #090d16;
+      overflow: hidden;
     }
 
-    .preview-viewport iframe {
+    .preview-viewport a {
+      display: block;
       width: 100%;
       height: 100%;
-      border: 0;
+    }
+
+    .preview-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
       display: block;
-      background: #0b101b;
-    }
-
-    .preview-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.25rem;
-      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.14), rgba(9, 13, 22, 0.96));
-    }
-
-    .preview-fallback.show {
-      display: flex;
-    }
-
-    .preview-fallback strong {
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .preview-fallback span {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.9rem;
     }
 
     .card-footer-actions {
@@ -615,20 +595,9 @@
                 <div class="browser-url">https://nsbm-nsport.infinityfreeapp.com/</div>
               </div>
               <div class="preview-viewport">
-                <iframe
-                  id="sportshubFrame"
-                  src="https://nsbm-nsport.infinityfreeapp.com/"
-                  title="NSBM SportsHub Home Page Preview"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                ></iframe>
-                <div class="preview-fallback" id="sportshubFallback">
-                  <strong>NSBM SportsHub — Live Home Page</strong>
-                  <span>Open the live site directly to view the home page.</span>
-                  <a href="https://nsbm-nsport.infinityfreeapp.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                    Open Home Page &nearr;
-                  </a>
-                </div>
+                <a href="https://nsbm-nsport.infinityfreeapp.com/" target="_blank" rel="noopener" title="Open NSBM SportsHub Live Site">
+                  <img src="sportshub-preview.png" alt="NSBM SportsHub Home Page Preview" />
+                </a>
               </div>
             </div>
 
@@ -717,26 +686,6 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    const frame = document.getElementById('sportshubFrame');
-    const fallback = document.getElementById('sportshubFallback');
-
-    if (frame && fallback) {
-      frame.addEventListener('error', () => {
-        fallback.classList.add('show');
-      });
-
-      setTimeout(() => {
-        try {
-          const doc = frame.contentDocument || frame.contentWindow.document;
-          if (!doc || doc.body.innerHTML.trim() === "") {
-            fallback.classList.add('show');
-          }
-        } catch (e) {
-          // Cross-origin frame loaded; if hosting blocks framing, user still has direct button
-        }
-      }, 3500);
-    }
 
     document.getElementById('inquiryForm').addEventListener('submit', function (e) {
       e.preventDefault();
